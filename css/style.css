@@ -183,7 +183,7 @@ mark{background:#ffe38a;color:#000;border-radius:4px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 button.ib.dim{opacity:.55}
 #pSync[data-st]:not([data-st='']):after{content:attr(data-st);position:absolute;right:-4px;bottom:-4px;font-size:.62rem;line-height:1;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1px 2px}
-.nost:not(.ichb) #pLvl,.nost:not(.ichb) #pStreak,.nost [onclick="go('etudes')"]{display:none!important}
+.nost:not(.btsr) #pLvl,.nost:not(.btsr) #pStreak,.nost [onclick="go('etudes')"]{display:none!important}
 .btl{margin:6px 0;padding-left:20px;line-height:1.7}.btl li{margin:4px 0}
 [dir=rtl] body{text-align:right}[dir=rtl] [style*="text-align:left"]{text-align:right!important}
 [dir=rtl] #cp,[dir=rtl] #cn{transform:scaleX(-1)}

@@ -1,7 +1,6 @@
 /* ---------- BTS ESF (espace Ichrak) ---------- */
-const ICH_H='5043221f6b4f7aaa98350630b78f6c4030fd3e8be87e8c4645fc63e5e472dd0f';
 const ICH=window.__ICH__||{mods:[],method:null};
-const stHome=()=>S.stl==='i'?'bts':'etudes';
+const stHome=()=>location.hash.slice(1).split('/')[0]==='bts'?'bts':'etudes';
 const btM=n=>ICH.mods.find(m=>m.n===+n);
 const btQ=m=>m.quiz.map((q,i)=>({...q,id:`q:b${m.n}:${i}`,color:m.color,mod:m.n}));
 const btF=m=>m.flash.map((f,i)=>({id:`f:b${m.n}:${i}`,front:f[0],back:f[1],color:m.color,mod:m.n}));
@@ -20,7 +19,7 @@ function btDaily(n=15){const all=btAllQ();let out=shuffle(all.filter(x=>isDue(x.
  if(out.length<n){const f=btFocus();const un=btQ(f).filter(x=>!S.items[x.id]).concat(shuffle(all.filter(x=>!S.items[x.id]&&x.mod!==f.n)));for(const x of un){if(out.length>=n)break;if(!out.includes(x))out.push(x);}}
  if(out.length<n){const low=all.filter(x=>S.items[x.id]&&!out.includes(x)).sort((a,b)=>S.items[a.id].box-S.items[b.id].box);for(const x of low){if(out.length>=n)break;out.push(x);}}
  return shuffle(out);}
-function btsDashCard(){if(S.stl!=='i'||!ICH.mods.length)return '';const f=btFocus(),dl=daysLeft();
+function btsDashCard(){if(!S.bts||!ICH.mods.length)return '';const f=btFocus(),dl=daysLeft();
  return `<div class="plan stdash" onclick="go('bts')" style="cursor:pointer"><h3>🎓 BTS ESF</h3><div class="mini">Avancement <b>${btAll()}%</b>${S.exam&&dl!==null&&dl>=0?' · 📅 J-'+dl:''} · prochain module : ${f.emoji} ${esc(f.title)}</div><div class="row" style="margin-top:8px"><button class="btn" onclick="event.stopPropagation();go('bts/today')">🎯 Session du jour</button><button class="btn alt" onclick="event.stopPropagation();go('bts/m/${f.n}/${btNext(f)}')">▶️ Continuer</button></div></div>`;}
 function viewBts(p){
  if(!ICH.mods.length){setApp('<div class="card">Contenu indisponible pour le moment. Réessaie après une mise à jour de l’appli.</div>');return;}

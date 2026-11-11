@@ -49,7 +49,7 @@ function openPrefs(){if($('#pfo'))return;const d=document.createElement('div');d
   <div class="mini" style="margin-top:10px">Taille du texte : ${S.fs||100} %</div><div><button class="btn alt" id="fm">A −</button><button class="btn alt" id="fp">A +</button><button class="btn alt" id="fr">Normal</button></div>
   <div class="mini" style="margin-top:10px">Mode lecture (texte plus grand et plus aéré, colonne étroite)</div><div><button class="btn ${S.rd?'':'alt'}" id="rd">${S.rd?'✅ Activé':'Activer'}</button></div>
   <div class="mini" style="margin-top:10px">Langue / اللغة</div><div><button class="btn ${isAr()?'alt':''}" id="lgf" data-nt>Français</button><button class="btn ${isAr()?'':'alt'}" id="lga" data-nt>العربية</button></div>
-  ${S.stl==='o'||S.stl==='i'?'':`<div class="mini" style="margin-top:10px">Études de droit (cours, quiz, codes)</div><div><button class="btn ${S.nost?'alt':''}" id="nst">${S.nost?'Masquées':'Affichées'}</button></div>`}
+  ${S.stl==='o'?'':`<div class="mini" style="margin-top:10px">Études de droit (cours, quiz, codes)</div><div><button class="btn ${S.nost?'alt':''}" id="nst">${S.nost?'Masquées':'Affichées'}</button></div>`}
   <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn alt" id="bkp">💾 Ma sauvegarde</button><span style="flex:1"></span><button class="btn" id="pfx">Fermer</button></div></div>`;
   d.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{S.theme=b.dataset.t;applyPrefs();save();draw();});
   $('#fm').onclick=()=>{S.fs=Math.max(80,(S.fs||100)-10);applyPrefs();save();draw();};$('#fp').onclick=()=>{S.fs=Math.min(160,(S.fs||100)+10);applyPrefs();save();draw();};$('#fr').onclick=()=>{S.fs=100;applyPrefs();save();draw();};
@@ -90,7 +90,7 @@ function dailySet(n=15){const all=allQuestions();const due=shuffle(all.filter(x=
 /* ---------- router ---------- */
 function go(h){location.hash=h;}
 window.addEventListener('hashchange',route);
-function route(){const h=location.hash.slice(1);window.scrollTo(0,0);const [a,b,c]=h.split('/');const _g=!SY.at;document.body.classList.toggle('gate',_g);document.body.classList.toggle('chth',a==='chat'&&!!b);if(a!=='chat'&&CH.conv)chLeave();try{fabUpdate();}catch(e){}if(_g)return viewGate();if(S.stl!=='h'&&['e','exam','review','science','search','code','penal','today','weak','etudes','fiches','res','aff','redac'].includes(a)){location.hash='';return;}if(a==='bts'&&S.stl!=='i'){location.hash='';return;}document.body.classList.toggle('study',['bts','e','exam','review','science','search','code','penal','spirit','today','weak','etudes','fiches','res','aff','redac'].includes(a));renderTabs(a||'');try{hdAv();}catch(e){}
+function route(){const h=location.hash.slice(1);window.scrollTo(0,0);const [a,b,c]=h.split('/');const _g=!SY.at;document.body.classList.toggle('gate',_g);document.body.classList.toggle('chth',a==='chat'&&!!b);if(a!=='chat'&&CH.conv)chLeave();try{fabUpdate();}catch(e){}if(_g)return viewGate();if(S.stl==='o'&&['e','exam','review','science','search','code','penal','today','weak','etudes','fiches','res','aff','redac'].includes(a)){location.hash='';return;}if(a==='bts'&&!S.bts){location.hash='';return;}document.body.classList.toggle('btsr',a==='bts');document.body.classList.toggle('study',['bts','e','exam','review','science','search','code','penal','spirit','today','weak','etudes','fiches','res','aff','redac'].includes(a));renderTabs(a||'');try{hdAv();}catch(e){}
  if(a==='more')return viewMore();
  if(a==='me')return viewMe(b||'');
  if(a==='e')return viewEtape(+b,c||'palais');
@@ -123,6 +123,6 @@ function route(){const h=location.hash.slice(1);window.scrollTo(0,0);const [a,b,
  if(a==='sync')return viewSync();
  if(a==='art'){viewCode(b);const i=artIdx(b).get(decodeURIComponent(c||'').toLowerCase());if(i!==undefined)ccArt(i,()=>go(b==='civil'?'code':'penal'));return;}
  viewDash();syPromo();}
-function sxBackBar(){try{const r=location.hash.slice(1).split('/')[0];if(!document.body.classList.contains('study')||['etudes','spirit',''].includes(r)||S.stl==='o'||S.stl==='i')return '';return `<div class="sxback noprint" data-nt><button class="sxbk" type="button" onclick="go('etudes')">⬅️ <span>Mes études de droit</span></button></div>`;}catch(e){return '';}}
+function sxBackBar(){try{const r=location.hash.slice(1).split('/')[0];if(!document.body.classList.contains('study')||['etudes','spirit','bts',''].includes(r)||S.stl==='o')return '';return `<div class="sxback noprint" data-nt><button class="sxbk" type="button" onclick="go('etudes')">⬅️ <span>Mes études de droit</span></button></div>`;}catch(e){return '';}}
 function setApp(html){const a=$('#app');a.innerHTML=sxBackBar()+html;a.firstElementChild&&0;observe();}
 function observe(){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.1});document.querySelectorAll('.pt,.tle').forEach((el,i)=>{el.style.transitionDelay=(i%6)*60+'ms';io.observe(el);});}
