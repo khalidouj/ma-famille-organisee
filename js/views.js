@@ -64,7 +64,7 @@ function runCards(root,list,color){let i=0,fl=false;list=shuffle(list);
   <div class="fc" id="fc"><div class="in"><div class="f"><div>${rt(c.front)}</div></div><div class="b"><div>${rt(c.back)}</div></div></div></div>
   <div class="row" style="justify-content:center"><button class="btn alt" id="no">😅 À revoir</button><button class="btn" id="yes">😎 Je savais</button></div></div>`;
   $('#fc').onclick=()=>$('#fc').classList.toggle('flip');
-  const nx=ok=>{rec(c.id,ok);addXp(ok?3:1);i++;if(i>=list.length){root.innerHTML=`<div class="card" style="text-align:center"><div class="big">🎉</div><h2>Série terminée !</h2><button class="btn" onclick="go('etudes')">Retour à la route</button></div>`;confetti();setTimeout(()=>love('cards'),1200);}else draw();};
+  const nx=ok=>{rec(c.id,ok);addXp(ok?3:1);i++;if(i>=list.length){root.innerHTML=`<div class="card" style="text-align:center"><div class="big">🎉</div><h2>Série terminée !</h2><button class="btn" onclick="go(stHome())">Retour</button></div>`;confetti();setTimeout(()=>love('cards'),1200);}else draw();};
   $('#yes').onclick=()=>nx(true);$('#no').onclick=()=>nx(false);};
  draw();}
 /* ---------- QUIZ ENGINE ---------- */
@@ -76,7 +76,7 @@ function runQuiz(root,items,opt){
   const msg=pct>=80?'🏆 Excellent, tu maîtrises !':pct>=60?'👍 Bien, relis les points ratés':'📚 Courage, retourne au palais mental';
   const key='best:'+opt.title;S.best[key]=Math.max(S.best[key]||0,pct);save();
   root.innerHTML=`<div class="qwrap" style="--c:${col}"><div class="card" style="text-align:center"><div class="big">${pct}%</div><h2>${score} / ${list.length}</h2><p>${msg}</p><p class="mini">Meilleur score : ${S.best[key]}%</p>
-  <div class="row" style="justify-content:center"><button class="btn" id="again">🔁 Recommencer</button>${wrong.length?'<button class="btn alt" id="rw">❌ Refaire mes erreurs ('+wrong.length+')</button>':''}<button class="btn alt" onclick="go('etudes')">🏠 Accueil</button></div></div>
+  <div class="row" style="justify-content:center"><button class="btn" id="again">🔁 Recommencer</button>${wrong.length?'<button class="btn alt" id="rw">❌ Refaire mes erreurs ('+wrong.length+')</button>':''}<button class="btn alt" onclick="go(stHome())">🏠 Accueil</button></div></div>
   ${wrong.length?`<h3>À revoir</h3>`+wrong.map(w=>`<div class="card" style="margin:8px 0"><b>${rt(w.q)}</b><br><span style="color:var(--ok)">✔ ${rt(w.right)}</span><br><span class="mini">${rt(w.e)}${w.p?' (cours p. '+w.p+')':''}</span></div>`).join(''):''}</div>`;
   $('#again').onclick=()=>runQuiz(root,items,opt);const rw=$('#rw');if(rw)rw.onclick=()=>runQuiz(root,wrong.map(w=>w.item),{...opt,title:opt.title+' (erreurs)',shuffleQ:true});
   if(pct>=80)confetti();addXp(score>=list.length?25:5);setTimeout(()=>love('quiz',pct),1100);if(opt.onEnd)opt.onEnd(pct);};
