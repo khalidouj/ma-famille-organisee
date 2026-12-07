@@ -65,7 +65,7 @@ const isDue=id=>{const it=S.items[id];return it&&it.due<=Date.now();};
 const qid=(k,i)=>`q:${k}:${i}`;
 function itemsOf(e){return e.quiz.map((q,i)=>({...q,id:qid('e'+e.n,i),color:e.color}));}
 function flashOf(e){const out=[];e.blocks.forEach(b=>b.items.forEach(it=>{if(it.tl)it.tl.forEach(([f,bk])=>out.push({id:`f:e${e.n}:${out.length}`,front:f,back:bk,color:e.color,etape:e}));}));return out;}
-function globalItems(){const out=[];G.cases.forEach((c,ci)=>c.qs.forEach((q,i)=>out.push({...q,id:qid('gc'+ci,i),ctx:c.facts,ctxTitle:c.title,color:'#b71c1c'})));G.mixed.forEach((q,i)=>out.push({...q,id:qid('gm',i),color:'#b71c1c'}));return out;}
+function globalItems(){const out=[];G.cases.forEach((c,ci)=>c.qs.forEach((q,i)=>out.push({...q,id:qid('gc'+ci,i),ctx:c.facts,ctxTitle:c.title,color:'#b71c1c'})));G.mixed.forEach((q,i)=>out.push({...q,id:qid('gm',i),color:'#b71c1c'}));return out.concat(typeof scItems==='function'?scItems():[]);}
 function allQuestions(){return E.flatMap(itemsOf).concat(globalItems());}
 function allFlash(){return E.flatMap(flashOf);}
 function quizM(e){const its=itemsOf(e);let m=0;its.forEach(x=>{const k=S.items[x.id]?.box||0;m+=k>=3?1:k===2?.5:0;});return m/its.length;}
@@ -90,7 +90,7 @@ function dailySet(n=15){const all=allQuestions();const due=shuffle(all.filter(x=
 /* ---------- router ---------- */
 function go(h){location.hash=h;}
 window.addEventListener('hashchange',route);
-function route(){const h=location.hash.slice(1);window.scrollTo(0,0);const [a,b,c]=h.split('/');const _g=!SY.at;document.body.classList.toggle('gate',_g);document.body.classList.toggle('chth',a==='chat'&&!!b);if(a!=='chat'&&CH.conv)chLeave();try{fabUpdate();}catch(e){}if(_g)return viewGate();if(S.stl==='o'&&['e','exam','review','science','search','code','penal','today','weak','etudes','fiches','res','aff','redac'].includes(a)){location.hash='';return;}if(a==='bts'&&!S.bts){location.hash='';return;}document.body.classList.toggle('btsr',a==='bts');document.body.classList.toggle('study',['bts','e','exam','review','science','search','code','penal','spirit','today','weak','etudes','fiches','res','aff','redac'].includes(a));renderTabs(a||'');try{hdAv();}catch(e){}
+function route(){const h=location.hash.slice(1);window.scrollTo(0,0);const [a,b,c]=h.split('/');const _g=!SY.at;document.body.classList.toggle('gate',_g);document.body.classList.toggle('chth',a==='chat'&&!!b);if(a!=='chat'&&CH.conv)chLeave();try{fabUpdate();}catch(e){}if(_g)return viewGate();if(S.stl==='o'&&['e','exam','review','science','search','code','penal','today','weak','etudes','fiches','res','aff','redac','sanctum'].includes(a)){location.hash='';return;}if(a==='bts'&&!S.bts){location.hash='';return;}document.body.classList.toggle('btsr',a==='bts');document.body.classList.toggle('study',['bts','e','exam','review','science','search','code','penal','spirit','today','weak','etudes','fiches','res','aff','redac','sanctum'].includes(a));renderTabs(a||'');try{hdAv();}catch(e){}
  if(a==='more')return viewMore();
  if(a==='me')return viewMe(b||'');
  if(a==='e')return viewEtape(+b,c||'palais');
@@ -119,6 +119,7 @@ function route(){const h=location.hash.slice(1);window.scrollTo(0,0);const [a,b,
  if(a==='res')return viewRes(b||'');
  if(a==='aff')return viewAff(b||'');
  if(a==='redac')return viewRedac(b||'');
+ if(a==='sanctum')return viewSanctum(h.split('/').slice(1));
  if(a==='data')return viewData();
  if(a==='sync')return viewSync();
  if(a==='art'){viewCode(b);const i=artIdx(b).get(decodeURIComponent(c||'').toLowerCase());if(i!==undefined)ccArt(i,()=>go(b==='civil'?'code':'penal'));return;}
