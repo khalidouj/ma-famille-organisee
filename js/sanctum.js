@@ -38,7 +38,7 @@ function scTotal(){return SXC.length?Math.round(SXC.reduce((a,c)=>a+scPct(c.n),0
 function scBadges(){const s=scS(),all=SXC.map(c=>scP(c.n));const sk=all.reduce((a,p)=>a+p.s.filter(Boolean).length,0),mk=all.reduce((a,p)=>a+p.m.filter(Boolean).length,0);
  const B=[['first','♟','Premier coup','Réussir un premier coup',sk>=1],['vis','♙','Bonnes ouvertures','Réussir l\'ouverture des 8 parties',all.every(p=>p.v)],
   ['multi','🌿','Analyste des variantes','Réussir les 24 « Et si… »',mk>=SXC.length*3],['wr','🪶','Notation parfaite','Terminer 10 analyses écrites',s.wr>=10],
-  ['perf','⚡','Mat parfait','Gagner une partie sans erreur',all.some(p=>p.b&&p.bl===1)],['day','🧩','Joueuse de puzzles','Réussir 3 puzzles du jour',s.lp>=3],['bz','⚡','Éclair','8/10 ou plus en blitz',s.bz>=8],['tn','🏆','Vainqueur du tournoi','7/8 ou plus au tournoi',s.tn>=7],['gd','📖','Élève du coach','5/6 au quiz des pièces',s.gd>=5]];
+  ['perf','⚡','Mat parfait','Gagner une partie sans aucune erreur',all.some(p=>p.b&&p.bl===1)],['gw1','🥇','Première victoire','Gagner une partie',(s.gw||0)>=1],['gwf','🔥','Dompteuse du Fort','Battre le niveau Fort',!!s.gf],['day','🧩','Joueuse du jour','Gagner 3 parties du jour',s.lp>=3],['bz','⚡','Éclair','8/10 ou plus en blitz',s.bz>=8],['tn','🏆','Vainqueur du tournoi','7/8 ou plus au tournoi',s.tn>=7],['gd','📖','Élève du coach','5/6 au quiz des pièces',s.gd>=5]];
  SXC.forEach(c=>B.push(['p'+c.n,c.em,'Mat : '+c.portail.replace(/^\S+ (du |de la |des |de l'|de )?/,''),'Mater l\'adversaire : '+c.portail,!!scP(c.n).b]));
  B.push(['all','♚','Grande Maîtresse','Gagner les 8 parties',SXC.every(c=>scP(c.n).b)]);return B;}
 const scTab=(n,st)=>`#sanctum/p/${n}${st?'/'+st:''}`;
@@ -68,9 +68,9 @@ function viewSanctum(parts){parts=parts||[];if(!SXC.length)return viewHome();
  const bd=scBadges(),got=bd.filter(b=>b[4]).length,gr=scWeak().length;
  setApp(`<div class="sc-hero"><div class="sc-orb"><i></i><i></i><i></i><span>${SCR[r][2]}</span></div>
   <div class="mini" style="color:#fff;opacity:.8;letter-spacing:.12em">L'ÉCHIQUIER DU DROIT</div><h1>${SCR[r][1]}</h1>
-  <div class="sc-mana"><i style="width:${pr}%"></i></div><p class="mini" style="color:#fff;opacity:.85">♟ <b>${800+s.mana}</b> Elo${nx?` · encore ${nx[0]-s.mana} pour devenir ${nx[1]}`:' · rang maximal'} · maîtrise <b>${scTotal()}%</b></p>
-  <p class="sc-lead">Huit parties, huit affaires pénales. Lis la position, repère les cases clés, joue tes coups, explore les variantes… puis mène l'adversaire à l'<b>échec et mat</b> : 5 coups justes d'affilée, sinon la partie recommence.</p>
-  ${scSpark(s.h)}<div class="row" style="justify-content:center"><button class="btn" type="button" onclick="go('sanctum/jour')">🧩 Puzzle du jour</button><button class="btn" type="button" onclick="go('sanctum/blitz')">⚡ Blitz</button><button class="btn" type="button" onclick="go('sanctum/tournoi')">🏆 Tournoi</button></div><div class="row" style="justify-content:center;margin-top:8px"><button class="btn alt" type="button" onclick="go('sanctum/guide')">♞ Les pièces du raisonnement</button><button class="btn alt" type="button" onclick="go('sanctum/grimoire')">📒 Carnet d'erreurs${gr?` (${gr})`:''}</button></div></div>
+  <div class="sc-mana"><i style="width:${pr}%"></i></div><p class="mini" style="color:#fff;opacity:.85">♟ <b>${800+s.mana}</b> Elo${nx?` · encore ${nx[0]-s.mana} pour devenir ${nx[1]}`:' · rang maximal'} · maîtrise <b>${scTotal()}%</b>${(s.gw||s.gl||s.gn)?` · parties : ${s.gw||0} V · ${s.gn||0} N · ${s.gl||0} D`:''}</p>${s.g?`<button class="btn" type="button" style="margin:6px 0" onclick="go('${s.g.key==='d'?'sanctum/jour':'sanctum/p/'+s.g.key.slice(1)+'/boss'}')">▶ Reprendre ma partie en cours</button>`:''}
+  <p class="sc-lead">Huit parties, huit affaires pénales. Lis la position, repère les cases clés, joue tes coups, explore les variantes… puis gagne une <b>vraie partie d'échecs</b> : bonne réponse = tu joues ton coup, mauvaise réponse = tu passes ton tour.</p>
+  ${scSpark(s.h)}<div class="row" style="justify-content:center"><button class="btn" type="button" onclick="go('sanctum/jour')">🧩 Partie du jour</button><button class="btn" type="button" onclick="go('sanctum/blitz')">⚡ Blitz</button><button class="btn" type="button" onclick="go('sanctum/tournoi')">🏆 Tournoi</button></div><div class="row" style="justify-content:center;margin-top:8px"><button class="btn alt" type="button" onclick="go('sanctum/guide')">♞ Les pièces du raisonnement</button><button class="btn alt" type="button" onclick="go('sanctum/grimoire')">📒 Carnet d'erreurs${gr?` (${gr})`:''}</button></div></div>
   <h2>♟ Les huit parties</h2>
   <div class="sc-grid">${SXC.map(c=>{const p=scPct(c.n),b=scP(c.n).b;return `<button class="sc-por" type="button" style="--c:#${c.col};--p:${p}" onclick="go('sanctum/p/${c.n}')"><span class="sc-ring"><b>${c.em}</b></span><span class="sc-pt"><small>Partie ${c.n} · ${esc(c.portail)}${b?' · 🏆':''}</small><b>${esc(c.title)}</b><small>${esc(c.theme)}</small><span class="sc-pp">${p}%</span></span></button>`;}).join('')}</div>
   <h2>🏅 Palmarès <small class="mini">${got}/${bd.length}</small></h2>
@@ -87,8 +87,8 @@ function scPortal(c){const p=scP(c.n),sk=p.s.filter(Boolean).length,mk=p.m.filte
    ${T('fils','🔍','Lire l\'échiquier','repérer les cases clés (faits décisifs)',p.f>=6,0)}
    ${T('sorts','♞','Les 5 coups','questions + analyse écrite · '+sk+'/5',sk>=5,0)}
    ${T('multi','🌿','Variantes','3 « Et si… » · '+mk+'/3',mk>=3,sk<1)}
-   ${T('boss','♚','Échec et mat','5 coups justes d\'affilée'+(p.b?' · gagnée en '+p.bl+' partie'+(p.bl>1?'s':''):''),p.b,sk<3)}
-  </div>${sk<3?'<p class="mini" style="text-align:center">🔒 L\'échec et mat se débloque après 3 coups maîtrisés.</p>':''}`);}
+   ${T('boss','♚','Échec et mat','une vraie partie d\'échecs'+(p.b?' · gagnée avec '+(p.bl-1)+' erreur'+(p.bl>2?'s':''):''),p.b,sk<3)}
+  </div>${sk<3?'<p class="mini" style="text-align:center">🔒 La partie d\'échecs se débloque après 3 coups maîtrisés.</p>':''}`);}
 /* ---------- VISION ---------- */
 function scVision(c){const p=scP(c.n);setApp(`${scHead(c,'Ouverture')}<div class="card"><div id="scb"></div></div>`);
  scAsk($('#scb'),scItems().find(x=>x.id===`q:sx${c.n}:v`),{pre:`<div class="sc-tag">♙ Choisis ton ouverture</div><details class="ctx" style="margin:8px 0"><summary><b>♟ Revoir la position</b></summary>${rtn(c.enonce)}</details>`,okMsg:'♙ Belle ouverture !',koMsg:'🌫️ Ouverture douteuse…'},(ok,fb)=>{
@@ -118,37 +118,25 @@ function scSorts(c,k){let i=k||0,run=0;const p=scP(c.n);
    $('#wr').onclick=()=>{$('#wr').remove();$('#wc').innerHTML=`<div class="sc-cor"><b>📜 Corrigé</b><p>${rt(s.c)}</p></div><div class="mini" style="margin:8px 0 4px"><b>Auto-évaluation</b> — coche ce que ta réponse contenait :</div>${s.r.map((x,j)=>`<label class="sc-ck"><input type="checkbox" class="rk" data-j="${j}"><span>${rtn(x)}</span></label>`).join('')}<div class="row"><button class="btn alt" type="button" id="wv">✅ Valider mon évaluation</button></div>`;
     $('#wv').onclick=()=>{const n=document.querySelectorAll('.rk:checked').length;$('#wv').remove();const s2=scS();const first=!(p.w||(p.w=[0,0,0,0,0]))[i];if(first){p.w[i]=1;s2.wr=(s2.wr||0)+1;}scMana(first?n*4:0,n===3?'Réponse complète':'Atelier');toast(n===3?'🪶 Réponse complète, bravo !':'🪶 Relis le corrigé et recommence si besoin',1800);};};});};
  const end=()=>{const n=p.s.filter(Boolean).length;confettiMaybe(n>=4);
-  setApp(`${scHead(c,'Les coups')}<div class="card" style="text-align:center">${scBoard(run)}<div class="big">${n}/5</div><h2>${n>=5?'Tous les coups maîtrisés !':n>=3?'L\'adversaire est à ta portée…':'Encore quelques coups à travailler'}</h2><p class="mini">Les coups ratés reviennent dans ta Révision.</p><div class="row" style="justify-content:center"><button class="btn" type="button" onclick="go('sanctum/p/${c.n}/multi')">🌿 Variantes ➜</button>${n>=3?`<button class="btn" type="button" onclick="go('sanctum/p/${c.n}/boss')">♚ Chercher le mat</button>`:''}<button class="btn alt" type="button" onclick="scSorts(scCase(${c.n}))">🔁 Refaire</button></div></div>`);};
+  setApp(`${scHead(c,'Les coups')}<div class="card" style="text-align:center">${scBoard(run)}<div class="big">${n}/5</div><h2>${n>=5?'Tous les coups maîtrisés !':n>=3?'L\'adversaire est à ta portée…':'Encore quelques coups à travailler'}</h2><p class="mini">Les coups ratés reviennent dans ta Révision.</p><div class="row" style="justify-content:center"><button class="btn" type="button" onclick="go('sanctum/p/${c.n}/multi')">🌿 Variantes ➜</button>${n>=3?`<button class="btn" type="button" onclick="go('sanctum/p/${c.n}/boss')">♚ Jouer la partie</button>`:''}<button class="btn alt" type="button" onclick="scSorts(scCase(${c.n}))">🔁 Refaire</button></div></div>`);};
  step();}
 function confettiMaybe(b){if(b)try{confetti();}catch(e){}}
 /* ---------- MULTIVERS ---------- */
 function scMulti(c){let i=0;const p=scP(c.n);
- const step=()=>{if(i>=3){const n=p.m.filter(Boolean).length;confettiMaybe(n>=3);setApp(`${scHead(c,'Variantes')}<div class="card" style="text-align:center"><div class="big">${n}/3</div><h2>${n>=3?'Tu maîtrises les variantes !':'Certaines variantes te résistent…'}</h2><div class="row" style="justify-content:center">${(p.s.filter(Boolean).length>=3)?`<button class="btn" type="button" onclick="go('sanctum/p/${c.n}/boss')">♚ Chercher le mat ➜</button>`:`<button class="btn" type="button" onclick="go('sanctum/p/${c.n}/sorts')">♞ Retour aux coups</button>`}<button class="btn alt" type="button" onclick="scMulti(scCase(${c.n}))">🔁 Refaire</button></div></div>`);return;}
+ const step=()=>{if(i>=3){const n=p.m.filter(Boolean).length;confettiMaybe(n>=3);setApp(`${scHead(c,'Variantes')}<div class="card" style="text-align:center"><div class="big">${n}/3</div><h2>${n>=3?'Tu maîtrises les variantes !':'Certaines variantes te résistent…'}</h2><div class="row" style="justify-content:center">${(p.s.filter(Boolean).length>=3)?`<button class="btn" type="button" onclick="go('sanctum/p/${c.n}/boss')">♚ Jouer la partie ➜</button>`:`<button class="btn" type="button" onclick="go('sanctum/p/${c.n}/sorts')">♞ Retour aux coups</button>`}<button class="btn alt" type="button" onclick="scMulti(scCase(${c.n}))">🔁 Refaire</button></div></div>`);return;}
   const m=c.multi[i];setApp(`${scHead(c,'Variantes')}<div class="card sc-mv"><div class="sc-prog"><i style="width:${i/3*100}%"></i></div><div id="scb"></div></div>`);
   scAsk($('#scb'),scItems().find(x=>x.id===`q:sx${c.n}:m${i}`),{pre:`<div class="sc-tag">🌿 Variante ${i+1}/3</div><div class="sc-si">${rtn(m.si)}</div>`,okMsg:'🌿 Variante maîtrisée !',koMsg:'🌀 Cette variante t\'a piégée…'},(ok,fb)=>{
    if(ok&&!p.m[i]){p.m[i]=1;scMana(12,'Variante');}save();
    fb.insertAdjacentHTML('beforeend',`<div class="row"><button class="btn sc-go" type="button" id="nx">${i>=2?'🏁 Terminer':'Variante suivante ➜'}</button></div>`);$('#nx').onclick=()=>{i++;step();};});};
  step();}
-/* ---------- BOUCLE TEMPORELLE (gardien & boucle du jour) ---------- */
-function scLoop(o){const need=o.need||5;let loop=1,k=0,seq=[];
- const draw=()=>{seq=shuffle(o.pool).slice(0,need);k=0;step();};
- const step=()=>{if(k>=need)return win();const it=seq[k];
-  o.render(`${o.head}<div class="card sc-loop"><div class="sc-lp"><span class="pill">♟ Partie n° ${loop}</span><span class="pill">🎯 ${k}/${need} coups</span></div>${scBoard(k)}<div id="scb"></div></div>`);
-  const hint=loop>=3?`<details class="sc-hint"><summary>🎓 Conseil du coach (dès la partie 3)</summary>${rt(it.e.split('. ')[0]+'.')}</details>`:'';
-  scAsk($('#scb'),it,{pre:scCtx(it)+hint,okMsg:'⚡ Coup précis !',koMsg:'💥 Tu perds la partie !'},(ok,fb)=>{
-   if(ok){k++;const bw=$('.sc-bw');if(bw)bw.outerHTML=scBoard(k);fb.insertAdjacentHTML('beforeend',`<div class="row"><button class="btn sc-go" type="button" id="nx">${k>=need?'♚ Donner le mat':'Coup suivant ➜'}</button></div>`);$('#nx').onclick=step;}
-   else{const bd=$('.sc-board');if(bd)bd.classList.add('lost');fb.insertAdjacentHTML('beforeend',`<div class="sc-cut">Tu étais à <b>${k}/${need}</b>. On remet les pièces en place…</div><div class="row"><button class="btn sc-go" type="button" id="nx">🔁 Nouvelle partie (n° ${loop+1})</button><button class="btn alt" type="button" onclick="${o.back}">🏳️ Abandonner</button></div>`);$('#nx').onclick=()=>{loop++;draw();};}});};
- const win=()=>{try{confetti();}catch(e){}o.onWin(loop);};
- draw();}
-function scBoss(c){const p=scP(c.n);const pool=scItems().filter(x=>x.id.startsWith(`q:sx${c.n}:s`)||x.id.startsWith(`q:sx${c.n}:m`));
- scLoop({pool,need:5,back:`go('sanctum/p/${c.n}')`,render:h=>setApp(h),head:scHead(c,'Échec et mat')+`<div class="sc-boss">♚ <b>${esc(c.portail)}</b> : mène l'adversaire à l'échec et mat. 5 coups justes d'affilée, sinon la partie recommence.</div>`,
-  onWin:loops=>{const first=!p.b;if(first||loops<p.bl){p.bl=loops;}p.b=1;const g=first?Math.max(30,80-(loops-1)*15):5;scMana(g,loops===1?'Mat parfait':'Échec et mat');
-   setApp(`${scHead(c,'Victoire')}<div class="card sc-win"><div class="sc-orb"><i></i><i></i><i></i><span>♚\uFE0E</span></div>${scBoard(5)}<h2>Échec et mat !</h2><p>${loops===1?'⚡ <b>Mat parfait</b> : sans une seule erreur.':`Gagnée en <b>${loops}</b> parties — chaque erreur t'a rapprochée de la maîtrise.`}</p><p class="mini">Partie maîtrisée à <b>${scPct(c.n)}%</b>.</p><div class="row" style="justify-content:center">${c.n<8?`<button class="btn" type="button" onclick="go('sanctum/p/${c.n+1}')">♟ Partie suivante ➜</button>`:''}<button class="btn alt" type="button" onclick="go('sanctum')">🏁 Échiquier</button><button class="btn alt" type="button" onclick="scBoss(scCase(${c.n}))">🔁 Rejouer</button></div></div>`);}});}
-/* ---------- BOUCLE DU JOUR ---------- */
-function scDaily(){const all=scItems();const due=shuffle(all.filter(x=>isDue(x.id)));const pool=due.length>=8?due.slice(0,12):shuffle(all).slice(0,12);
- const head=`<div class="sc-ban" style="--c:#6a1b9a"><div class="sc-rune"></div><div class="mini" style="color:#fff;opacity:.85">ENTRAÎNEMENT MIXTE</div><h1>🧩 Puzzle du jour</h1></div><div class="sc-nav"><button class="btn alt" type="button" onclick="go('sanctum')">🏁 Échiquier</button></div><div class="sc-boss">${due.length>=8?'🔁 Tes coups à revoir aujourd\'hui, toutes parties mêlées.':'🎲 Des coups de toutes les parties, mélangés.'} 5 coups justes d'affilée pour gagner.</div>`;
- scLoop({pool,need:5,back:`go('sanctum')`,render:h=>setApp(h),head,onWin:loops=>{const s=scS();s.lp=(s.lp||0)+1;scMana(Math.max(15,40-(loops-1)*8),'Puzzle du jour');
-  setApp(`${head.split('<div class="sc-boss">')[0]}<div class="card sc-win"><div class="sc-orb"><i></i><i></i><i></i><span>🧩</span></div>${scBoard(5)}<h2>Puzzle résolu !</h2><p>${loops===1?'⚡ Du premier coup.':`En ${loops} parties.`}</p><div class="row" style="justify-content:center"><button class="btn" type="button" onclick="go('sanctum/jour')">🔁 Un autre puzzle</button><button class="btn alt" type="button" onclick="go('sanctum')">🏁 Échiquier</button></div></div>`);}});}
+/* ---------- PARTIES RÉELLES : adversaire d'un portail et partie du jour ---------- */
+function scBoss(c){const p=scP(c.n);const pool=scItems().filter(x=>x.id.startsWith(`q:sx${c.n}:`));
+ scGame({key:'b'+c.n,pool,head:scHead(c,'Échec et mat'),onEnd:(res,G)=>{if(res!=='win')return '<button class="btn alt" type="button" onclick="go(\'sanctum/p/'+c.n+'\')">♟ Retour à la partie</button>';
+  const first=!p.b;p.b=1;p.bl=Math.min(p.bl||99,G.ko+1);if(first)scMana(30,'Portail gagné');save();
+  return c.n<8?`<button class="btn" type="button" onclick="go('sanctum/p/${c.n+1}')">♟ Partie suivante ➜</button>`:'';}});}
+/* ---------- PARTIE DU JOUR ---------- */
+function scDaily(){const head=scBan('🧩 Partie du jour','TOUS LES CAS MÉLANGÉS · TES QUESTIONS À REVOIR EN PRIORITÉ','#6a4c93');
+ scGame({key:'d',pool:scItems().filter(x=>x.id.startsWith('q:sx')&&!x.id.startsWith('q:sxg')),head,onEnd:(res)=>{if(res==='win'){const s=scS();s.lp=(s.lp||0)+1;save();}return '';}});}
 /* ---------- GRIMOIRE ---------- */
 function scWeak(){return scItems().filter(x=>{const it=S.items[x.id];return it&&it.ko>0&&it.box<=2;});}
 function scGrimoire(){const w=scWeak();
