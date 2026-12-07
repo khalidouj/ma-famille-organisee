@@ -8,7 +8,7 @@ function viewHome(){setTimeout(bindPlan,0);
   <p class="mini" style="color:#fff;opacity:.9">Droit pénal · avancement <b>${ov}%</b>${cd}</p>
   <div class="gbar" style="background:rgba(255,255,255,.25)"><i style="width:${ov}%"></i></div>
   <div class="row">${sxResumeBtn()}<button class="btn alt" onclick="go('today')">▶️ Session du jour</button></div></div>
-  <button class="sc-cta" type="button" onclick="go('sanctum')"><span class="sc-cta-o"><i></i><i></i><em>🔮</em></span><span><b>Le Sanctum</b><small>8 cas pratiques en mode portails & multivers · ${typeof scS==='function'?scS().mana:0} mana</small></span><span class="sc-cta-g">›</span></button>
+  <button class="sc-cta" type="button" onclick="go('sanctum')"><span class="sc-cta-o"><em>♞\uFE0E</em></span><span><b>L'Échiquier</b><small>8 cas pratiques en parties d'échecs · ${typeof scS==='function'?800+scS().mana:800} Elo</small></span><span class="sc-cta-g">›</span></button>
   <div class="sxtg">
    ${T('review','🔁','Révision',due?due+' à revoir':'à jour',due>0?due:0)}
    ${T('weak','🎯','Points faibles',w?w+' à corriger':'aucun',w>0?w:0)}

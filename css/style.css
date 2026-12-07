@@ -378,3 +378,26 @@ body.chth #tabbar{display:none}
 .sc-cta-o{position:relative;flex:none;width:52px;height:52px;display:grid;place-items:center}.sc-cta-o em{font-style:normal;font-size:1.6rem;z-index:2}
 .sc-cta-o i{position:absolute;inset:0;border-radius:50%;border:2px dashed #ffb300;animation:scspin 12s linear infinite}.sc-cta-o i+i{inset:8px;border-color:#ff6d00;animation-direction:reverse;animation-duration:8s}
 @media (prefers-reduced-motion:reduce){.sc-orb i,.sc-rune,.sc-cta-o i{animation:none}}
+/* ===== L'ÉCHIQUIER : habillage échecs (surcharge) ===== */
+.sc-hero{background:#262421;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.sc-hero::before,.sc-ban::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(rgba(255,255,255,.06) 0 25%,transparent 0 50%) 0 0/44px 44px;pointer-events:none}
+.sc-hero>*{position:relative}
+.sc-orb i{animation:none;border:3px solid #769656}.sc-orb i:nth-child(2){inset:8px;border:3px solid #eeeed2;opacity:.9}.sc-orb i:nth-child(3){inset:16px;border:0;background:radial-gradient(circle,#3a3835 0,#262421 100%);animation:none;opacity:1}
+.sc-orb{width:92px;height:92px}.sc-orb span{font-size:2.6rem;color:#ffd54f;text-shadow:0 2px 0 #000,0 0 14px rgba(255,213,79,.5);line-height:1}
+.sc-ban{background:linear-gradient(135deg,var(--c),#262421 85%)}
+.sc-rune{border:0;border-radius:0;width:150px;height:150px;right:-20px;top:-20px;background:repeating-conic-gradient(rgba(255,255,255,.16) 0 25%,transparent 0 50%) 0 0/37.5px 37.5px;animation:none;opacity:.7;transform:rotate(12deg)}
+.sc-rune::after{display:none}
+.sc-boss{background:linear-gradient(135deg,#3a4a2a,#262421);border-left:5px solid #769656}
+.sc-tag{background:rgba(118,150,86,.18);color:#4a6b2a}[data-theme=dark] .sc-tag{background:rgba(118,150,86,.25);color:#c5e0a5}
+.sc-opt:hover{border-color:#769656}
+.sc-ex.ko{background:color-mix(in srgb,#ef6c00 12%,var(--card));border-color:#ef6c00}
+.sc-wk{border-color:#769656}
+.sc-chain i{border-radius:3px;height:12px}.sc-chain i.on{background:#769656;box-shadow:0 0 8px #769656}
+.sc-prog i{background:linear-gradient(90deg,#769656,#ffd54f)}
+.sc-cta{background:#262421;position:relative;overflow:hidden}
+.sc-cta::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(rgba(255,255,255,.06) 0 25%,transparent 0 50%) 0 0/36px 36px;pointer-events:none}
+.sc-cta>*{position:relative}
+.sc-cta-o{background:#eeeed2;border-radius:12px;width:52px;height:52px}.sc-cta-o em{color:#262421;font-size:2rem;line-height:1}.sc-cta-o i{display:none}
+.sc-por .sc-ring b{font-size:1.5rem}
+.sc-bd.on{border-color:#769656;box-shadow:0 0 14px rgba(118,150,86,.4)}
+.sc-win .sc-orb span{font-size:2.8rem}
